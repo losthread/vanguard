@@ -1,6 +1,6 @@
 # Vanguard
 
-A classical chess engine in c++
+A fast, classical chess engine in Go
 
 ## License
 
