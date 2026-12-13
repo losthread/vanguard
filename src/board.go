@@ -8,8 +8,6 @@
 
 package src
 
-import "fmt"
-
 // white is 0 black is 1
 type Color uint8
 const (
