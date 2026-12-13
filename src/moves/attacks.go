@@ -18,8 +18,8 @@ import "github.com/losthread/vanguard/src/board"
 func PawnAttacks(square uint8, color board.Color) board.Bitboard {
 	/*
 		Rules:
-		White pawns attack one diagonal forward (towars rank 8) square
-		Black pawns attack one diagonal forward (towars rank 1) square
+		White pawns attack one diagonal forward (towards rank 8) square
+		Black pawns attack one diagonal forward (towards rank 1) square
 		Cant attack when on 1st or 8th rank
 		Pawn on A file can't atk left, pawn on H file can't atk right
 	*/
@@ -57,14 +57,83 @@ func PawnAttacks(square uint8, color board.Color) board.Bitboard {
 }
                         
 // Generate knight attack squares
-func KnightAttacks() {
+func KnightAttacks(square uint8) board.Bitboard {
+  /*
+    Rules:
+    Attacks should kinda form an 'L' shape like 2 steps in on direction, and one step sideways
+    final position of a knight differs by {x, y} either {±2, ±1} or {±1, ±2} from original
+  */
+  var attacks board.Bitboard
 
-}   
+  // eg for sq. 28 the file is 4 and rank is 3
+  file := int(square % 8)
+  rank := int(square / 8)
+
+  offsets := [8][2]int{
+    {1, 2},
+    {-1, 2},
+    {2, 1},
+    {2, -1},
+    {1, -2},
+    {-1, -2},
+    {-2, 1},
+    {-2, -1},
+  }
+
+  for _, offset := range offsets {
+    targetFile := file + offset[0]
+    targetRank := rank + offset[1]
+
+    if targetFile >= 0 && targetFile <= 7 && targetRank >= 0 && targetRank <= 7 {
+      targetSquare := targetRank * 8 + targetFile
+      attacks |= board.Bitboard(1) << board.Bitboard(targetSquare)
+    }
+  }
+  return attacks
+}
 
 
 // Generate bishop attack squares
-func BishopAttacks() {
+func BishopAttacks(square uint8, occupancy board.Bitboard) board.Bitboard {
+  /*
+    Rules:
+    Bishops attack diagonally in all 4 directions
+    It cant go over pieces like the knight so we have to skip a diagonal's further squares
+    if one is occupied
+  */
+  var attacks board.Bitboard
 
+  // eg for sq. 28 the file is 4 and rank is 3
+  file := int(square % 8)
+  rank := int(square / 8)
+
+  offsets := [28][2]int{
+    {1, 1}, {2, 2}, {3, 3}, {4, 4}, {5, 5}, {6, 6}, {7, 7},
+    {-1, 1}, {-2, 2}, {-3, 3}, {-4, 4}, {-5, 5}, {-6, 6}, {-7, 7},
+    {1, -1}, {2, -2}, {3, -3}, {4, -4}, {5, -5}, {6, -6}, {7, -7},
+    {-1, -1}, {-2, -2}, {-3, -3}, {-4, -4}, {-5, -5}, {-6, -6}, {-7, -7},
+  }
+
+  for i, offset := range offsets {
+    targetFile := file + offset[0]
+    targetRank := rank + offset[1]
+
+    if targetFile < 0 || targetFile > 7 || targetRank < 0 || targetRank > 7 {
+      continue
+    }
+
+    targetSquare := uint8(targetRank * 8 + targetFile)
+    attacks |= board.Bitboard(1) << targetSquare
+
+    // check if any square in the diagonal is takens and skip the whole thing
+    if board.CheckBit(occupancy, targetSquare) {
+      nextDiagonal := ((i / 7) + 1) * 7
+      i = nextDiagonal
+      continue
+    }
+  }
+
+  return attacks
 }
 
 
