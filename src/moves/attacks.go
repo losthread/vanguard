@@ -13,7 +13,7 @@ package moves
 
 import "github.com/losthread/vanguard/src/board"
 
-/* Attack genration*/
+/* Attack genration (note: all these are pseudo legal moves) */
 // Generate pawn attack squares
 func PawnAttacks(square uint8, color board.Color) board.Bitboard {
 	/*
@@ -138,18 +138,84 @@ func BishopAttacks(square uint8, occupancy board.Bitboard) board.Bitboard {
 
 
 // Generate rook attack squares
-func RookAttacks() {
+func RookAttacks(square uint8, occupancy board.Bitboard) board.Bitboard {
+	/*
+		Rules:
+		Can only atk in a straight line
+		it can't jump over pieces so if a file/rank is blocked further then skip it
+	*/
 
+	var attacks board.Bitboard
+
+	// eg for sq. 28 the file is 4 and rank is 3
+	file := int(square % 8)
+	rank := int(square / 8)
+
+  offsets := [28][2]int{
+    {0, 1}, {0, 2}, {0, 3}, {0, 4}, {0, 5}, {0, 6}, {0, 7},
+    {0, -1}, {0, -2}, {0, -3}, {0, -4}, {0, -5}, {0, -6}, {0, -7},
+    {1, 0}, {2, 0}, {3, 0}, {4, 0}, {5, 0}, {6, 0}, {7, 0},
+    {-1, 0}, {-2, 0}, {-3, 0}, {-4, 0}, {-5, 0}, {-6, 0}, {-7, 0},
+  }
+
+	for i, offset := range offsets {
+		targetFile := file + offset[0]
+		targetRank := rank + offset[1]
+
+    if targetFile < 0 || targetFile > 7 || targetRank < 0 || targetRank > 7 {
+      continue
+    }
+
+		targetSquare := uint8(targetRank * 8 + targetFile)
+    attacks |= board.Bitboard(1) << targetSquare
+
+    if board.CheckBit(occupancy, targetSquare) {
+      i = ((i / 7) + 1) * 7 - 1
+    }
+	}
+
+	return  attacks
 }
 
 
 // Generate queen attack squares
-func QueenAttacks() {
-
+func QueenAttacks(square uint8, occupancy board.Bitboard) board.Bitboard {
+	/*
+		Rules:
+		Combination of rook and bishop
+		it can't jump over pieces so if a file/rank/diagonal is blocked further then skip it
+	*/
+  return BishopAttacks(square, occupancy) | RookAttacks(square, occupancy)
 }
 
 
 // Generate king attack squares
-func KingAttacks() {
+func KingAttacks(square uint8) board.Bitboard {
+	var attacks board.Bitboard
 
+	file := int(square % 8)
+	rank := int(square / 8)
+
+  offsets := [8][2]int{
+    {0, 1},
+    {0, -1},
+    {1, 0},
+    {-1, 0},
+    {1, 1},
+    {-1, 1},
+    {1, -1},
+    {-1, -1},
+  }
+
+  for _, offset := range offsets {
+    targetFile := file + offset[0]
+    targetRank := rank + offset[1]
+
+    if targetFile >= 0 && targetFile < 8 && targetRank >= 0 && targetRank < 8 {
+      targetSquare := targetRank*8 + targetFile
+      attacks |= board.Bitboard(1) << targetSquare
+    }
+  }
+
+  return attacks
 }
