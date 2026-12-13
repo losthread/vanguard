@@ -6,7 +6,7 @@
 	and use bitwise operations for search, eval etc.
 */
 
-package src
+package board
 
 // white is 0 black is 1
 type Color uint8
