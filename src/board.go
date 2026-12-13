@@ -41,7 +41,7 @@ type Board struct {
 	FullMoveCounter uint16			// counts total moves when both players make a move count++
 }
 
-// create and return a board in the starting position og pieces
+// Create and return a board in the starting position og pieces
 func NewBoard() (*Board) {
 	board := &Board{
 		SideToMove: White,
@@ -68,4 +68,60 @@ func NewBoard() (*Board) {
 	board.Pieces[Black][King]   = 0b00010000_00000000_00000000_00000000_00000000_00000000_00000000_00000000
 
 	return board
+}
+
+
+// Marks a square as occupied
+func SetBit(board Bitboard, square uint8) Bitboard {
+	return board | (1 << square);	 // set 0 to 1 at position bit
+}
+
+
+// Sets a bit at the given position to 0
+func ClearBit(board Bitboard, square uint8) Bitboard {
+	return board & ^(1 << square); // complement the mask then & with board
+}
+
+
+// Check whether a square is occupied
+func CheckBit(board Bitboard, square uint8) bool {
+	/*
+		board:      0 1 1 0
+		mask:       0 0 1 0
+		AND:        0 0 1 0   nonzero, so occupied
+	*/
+	return board & (1 << square) != 0
+}
+
+
+/** Board Struct Methods **/
+// Returns all occupied squares belonging to a particular color.
+func (board *Board) Occupancy(color Color) Bitboard {
+  var occupancy Bitboard
+
+  for piece := Pawn; piece <= King; piece++ {
+    occupancy |= board.Pieces[color][piece]
+  }
+
+  return occupancy
+}
+
+
+// Returns all occupied squares on the board, regardless of color.
+func (board *Board) AllOccupancy() Bitboard {
+  return board.Occupancy(White) | board.Occupancy(Black)
+}
+
+
+// Returns the piece and color occupying a square (false if empty)
+func (board *Board) PieceAt(square uint8) (Piece, Color, bool) {
+	for color := White; color <= Black; color++ {
+		for piece := Pawn; piece <= King; piece++ {
+			if CheckBit(board.Pieces[color][piece], square) {
+				return piece, color, true
+			}
+		}
+	}
+
+	return 0, 0, false
 }
