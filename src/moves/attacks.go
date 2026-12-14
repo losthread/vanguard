@@ -2,7 +2,7 @@
 	@author: Parth Naik
 	Move generation module
 	Mainly has 2 types pseudo-legal and legal w.r.t chess rules
-	Pseudo legal is where moves follow piece ove rules but not things like if they'll leave king in check
+	Pseudo legal is where moves follow piece move rules but not situations like: if they'll leave the king in check
 	Legal is where strictly legal chess moves are generated
 
 	Here we will first generate all pseudo legal moves
@@ -86,7 +86,7 @@ func KnightAttacks(square uint8) board.Bitboard {
 
     if targetFile >= 0 && targetFile <= 7 && targetRank >= 0 && targetRank <= 7 {
       targetSquare := targetRank * 8 + targetFile
-      attacks |= board.Bitboard(1) << board.Bitboard(targetSquare)
+      attacks |= board.Bitboard(1) << targetSquare
     }
   }
   return attacks
@@ -114,7 +114,9 @@ func BishopAttacks(square uint8, occupancy board.Bitboard) board.Bitboard {
     {-1, -1}, {-2, -2}, {-3, -3}, {-4, -4}, {-5, -5}, {-6, -6}, {-7, -7},
   }
 
-  for i, offset := range offsets {
+  for i := 0; i < len(offsets); i++ {
+    offset := offsets[i]
+
     targetFile := file + offset[0]
     targetRank := rank + offset[1]
 
@@ -127,9 +129,7 @@ func BishopAttacks(square uint8, occupancy board.Bitboard) board.Bitboard {
 
     // check if any square in the diagonal is takens and skip the whole thing
     if board.CheckBit(occupancy, targetSquare) {
-      nextDiagonal := ((i / 7) + 1) * 7
-      i = nextDiagonal
-      continue
+      i = ((i / 7) + 1) * 7 - 1
     }
   }
 
@@ -158,7 +158,9 @@ func RookAttacks(square uint8, occupancy board.Bitboard) board.Bitboard {
     {-1, 0}, {-2, 0}, {-3, 0}, {-4, 0}, {-5, 0}, {-6, 0}, {-7, 0},
   }
 
-	for i, offset := range offsets {
+  for i := 0; i < len(offsets); i++ {
+    offset := offsets[i]
+
 		targetFile := file + offset[0]
 		targetRank := rank + offset[1]
 
@@ -191,6 +193,10 @@ func QueenAttacks(square uint8, occupancy board.Bitboard) board.Bitboard {
 
 // Generate king attack squares
 func KingAttacks(square uint8) board.Bitboard {
+	/*
+		Rules:
+		atk like a pawn but on any side
+	*/
 	var attacks board.Bitboard
 
 	file := int(square % 8)
