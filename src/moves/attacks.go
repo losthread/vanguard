@@ -5,8 +5,7 @@
 	Pseudo legal is where moves follow piece move rules but not situations like: if they'll leave the king in check
 	Legal is where strictly legal chess moves are generated
 
-	Here we will first generate all pseudo legal moves
-	Then filter to get the legal moves
+	Here we will generate all pseudo legal attacks
 */
 
 package moves
@@ -224,4 +223,39 @@ func KingAttacks(square uint8) board.Bitboard {
   }
 
   return attacks
+}
+
+
+// Check if a square is attacked by a given color.
+func IsSquareAttacked(b *board.Board, square uint8, byColor board.Color) bool {
+  occupancy := b.AllOccupancy()
+
+  // Check pawn attacks.
+  if PawnAttacks(square, byColor^1) & b.Pieces[byColor][board.Pawn] != 0 {
+    return true
+  }
+
+  // Check knight attacks.
+  if KnightAttacks(square) &b.Pieces[byColor][board.Knight] != 0 {
+    return true
+  }
+
+  // Check bishop and queen attacks.
+  bishopAttacks := BishopAttacks(square, occupancy)
+  if bishopAttacks & (b.Pieces[byColor][board.Bishop] | b.Pieces[byColor][board.Queen]) != 0 {
+    return true
+  }
+
+  // Check rook and queen attacks.
+  rookAttacks := RookAttacks(square, occupancy)
+  if rookAttacks & (b.Pieces[byColor][board.Rook] | b.Pieces[byColor][board.Queen]) != 0 {
+    return true
+  }
+
+  // Check king attacks.
+  if KingAttacks(square) & b.Pieces[byColor][board.King] != 0 {
+    return true
+  }
+
+  return false
 }
