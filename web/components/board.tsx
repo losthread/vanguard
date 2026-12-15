@@ -6,10 +6,16 @@
 "use client";
 
 import { useState, type ComponentProps } from "react";
+import dynamic from "next/dynamic";
 import { Chess, type Color } from "chess.js";
-import { Chessboard } from "react-chessboard";
 
-const buttonClass = "rounded-md bg-zinc-700 px-4 py-2 text-sm text-white hover:bg-zinc-600 disabled:opacity-40";
+// react-chessboard is not SSR-safe (reads window/document during render); skip server render.
+const Chessboard = dynamic(() => import("react-chessboard").then((m) => m.Chessboard), {
+  ssr: false,
+});
+
+const buttonClass =
+  "rounded-md bg-zinc-200 px-4 py-2 text-sm text-zinc-900 hover:bg-zinc-300 disabled:opacity-40 dark:bg-zinc-700 dark:text-white dark:hover:bg-zinc-600";
 
 export default function ChessBoard() {
   const [game] = useState(() => new Chess());
@@ -118,8 +124,8 @@ function newGame(color: Color) {
     allowDragging: isPlayerTurn,
     onPieceDrop: handlePieceDrop,
     boardStyle: { borderRadius: "8px", overflow: "hidden" as const },
-    darkSquareStyle: { backgroundColor: "#779556" },
-    lightSquareStyle: { backgroundColor: "#ebecd0" },
+    darkSquareStyle: { backgroundColor: "#b58863" },
+    lightSquareStyle: { backgroundColor: "#f0d9b5" },
     showNotation: true,
   } satisfies ComponentProps<typeof Chessboard>["options"];
 
@@ -130,13 +136,13 @@ function newGame(color: Color) {
       </div>
 
       <div className="relative min-h-105 min-w-0 md:min-h-0">
-        <div className="flex h-105 min-h-0 min-w-0 flex-col gap-4 overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900 p-5 md:absolute md:inset-0 md:h-auto">
+        <div className="flex h-105 min-h-0 min-w-0 flex-col gap-4 overflow-hidden rounded-lg border border-zinc-200 bg-zinc-100 p-5 md:absolute md:inset-0 md:h-auto dark:border-zinc-800 dark:bg-zinc-900">
           <div className="shrink-0">
-            <h2 className="text-lg font-semibold text-white">Vanguard</h2>
-            <p className="mt-1 text-sm text-zinc-400">{getStatus()}</p>
+            <h2 className="text-lg font-semibold text-zinc-900 dark:text-white">Vanguard</h2>
+            <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{getStatus()}</p>
           </div>
 
-          {error && <p className="shrink-0 text-sm text-red-400">{error}</p>}
+          {error && <p className="shrink-0 text-sm text-red-500 dark:text-red-400">{error}</p>}
 
           <div className="flex shrink-0 flex-wrap gap-2">
             <button onClick={undo} disabled={!canUndo} className={buttonClass}>
@@ -158,8 +164,8 @@ function newGame(color: Color) {
             </button>
           </div>
 
-          <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-md bg-zinc-950 p-3">
-            <h3 className="mb-3 shrink-0 text-sm font-medium text-zinc-400">
+          <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-md bg-white p-3 dark:bg-zinc-950">
+            <h3 className="mb-3 shrink-0 text-sm font-medium text-zinc-500 dark:text-zinc-400">
               Move history
             </h3>
 
@@ -169,10 +175,10 @@ function newGame(color: Color) {
                   { length: Math.ceil(history.length / 2) },
                   (_, i) => (
                     <div key={i} className="contents">
-                      <span className="text-zinc-500">
+                      <span className="text-zinc-400 dark:text-zinc-500">
                         {i + 1}. {history[i * 2]}
                       </span>
-                      <span className="text-zinc-300">
+                      <span className="text-zinc-700 dark:text-zinc-300">
                         {history[i * 2 + 1] || ""}
                       </span>
                     </div>
