@@ -70,7 +70,7 @@ quit
 ### Run the backend
 
 ```bash
-go run ./cmd/server
+go run ./cmd/vanguard
 http://localhost:8000
 ```
 
@@ -119,9 +119,7 @@ vanguard/
 │   │   └── pages.yaml   # CD pipeline
 ├── assets/
 ├── cmd/
-│   ├── vanguard/        # CLI entrypoint
-│   │   └── main.go
-│   └── server/          # Backend server entrypoint
+│   └── vanguard/        # HTTP API entrypoint
 │       └── main.go
 ├── src/
 │   ├── api/
@@ -131,9 +129,9 @@ vanguard/
 │   └── uci/             # universal chess interface GUI helpers
 ├── web/
 │   ├── Dockerfile
-│   └── src/
+│   └── app/
 ├── Dockerfile
-├── docker-compose.yml
+├── docker-compose.yaml
 ├── go.mod
 ├── LICENSE
 └── README.md
