@@ -1,6 +1,5 @@
 /*
   @author: Parth Naik
-  has tests for board.go
 */
 
 package board
