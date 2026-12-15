@@ -2,7 +2,7 @@
 
 ![Demo Image](./assets/vanguard.png)
 
-A fast, classical chess engine around 1000-1200 elo under a 20Kb executable in Go, has a NextJS frontend for playing against it, or use the CLI after installing it from [releases](https://github.com/losthread/vanguard/releases/latest).
+A fast, classical chess engine around 1000-1200 elo in Go, has a NextJS frontend for playing against it, or use the CLI after installing it from [releases](https://github.com/losthread/vanguard/releases/latest).
 
 It uses bitboard-based (64-bit int) board representation. It generates pseudo-legal moves for all pieces, filters them into legal moves, and also handles special moves including castling, en passant, and promotions. The search pipeline uses Negamax with Alpha-Beta pruning, iterative deepening, and move ordering. Quiescence search looks further into important captures to avoid stopping the search in the middle of a tactical sequence. Position evaluation scores the board using piece values and piece-square tables to determine which side has positional and material advantage.
 
