@@ -1,6 +1,6 @@
 # Vanguard
 
-[![Latest release](https://img.shields.io/github/v/release/losthread/vanguard?sort=semver&label=release)](https://github.com/losthread/vanguard/releases/latest)
+![Demo Image](./assets/vanguard.png)
 
 A fast, classical chess engine around 1000-1200 elo under a 20Kb executable in Go, has a NextJS frontend for playing against it, or use the CLI after installing it from [releases](https://github.com/losthread/vanguard/releases/latest).
 
