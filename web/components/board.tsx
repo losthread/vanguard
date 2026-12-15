@@ -5,27 +5,24 @@
 
 "use client";
 
-import { useRef, useState } from "react";
-import { Chess } from "chess.js";
+import { useState, type ComponentProps } from "react";
+import { Chess, type Color } from "chess.js";
 import { Chessboard } from "react-chessboard";
-
-type Side = "white" | "black";
 
 const buttonClass = "rounded-md bg-zinc-700 px-4 py-2 text-sm text-white hover:bg-zinc-600 disabled:opacity-40";
 
 export default function ChessBoard() {
-  const gameRef = useRef(new Chess());
-  const game = gameRef.current;
+  const [game] = useState(() => new Chess());
 
   const [fen, setFen] = useState(game.fen());
   const [history, setHistory] = useState<string[]>([]);
-  const [playerColor, setPlayerColor] = useState<Side>("w");
+  const [playerColor, setPlayerColor] = useState<Color>("w");
   const [isThinking, setIsThinking] = useState(false);
   const [error, setError] = useState("");
 
   const isPlayerTurn = !isThinking && game.turn() === playerColor && !game.isGameOver();
 
-  const canUndo = !isThinking && history.length > (playerColor === "black" ? 1 : 0);
+  const canUndo = !isThinking && history.length > (playerColor === "b" ? 1 : 0);
 
   function sync() {
     setFen(game.fen());
@@ -65,8 +62,8 @@ export default function ChessBoard() {
     }
   }
 
-  function handlePieceDrop({sourceSquare,targetSquare,}: {sourceSquare: string; targetSquare: string;}) {
-    if (!isPlayerTurn) return false;
+  function handlePieceDrop({sourceSquare,targetSquare,}: {sourceSquare: string; targetSquare: string | null;}) {
+    if (!isPlayerTurn || !targetSquare) return false;
 
     try {
       game.move({ from: sourceSquare, to: targetSquare, promotion: "q" });
@@ -80,7 +77,7 @@ export default function ChessBoard() {
     return true;
   }
 
-  function newGame(color: Side) {
+function newGame(color: Color) {
     if (isThinking) return;
 
     game.reset();
@@ -89,7 +86,7 @@ export default function ChessBoard() {
     sync();
 
     // White moves first, so the engine opens when the player is black
-    if (color === "black") void requestEngineMove();
+    if (color === "b") void requestEngineMove();
   }
 
   function undo() {
@@ -117,14 +114,14 @@ export default function ChessBoard() {
 
   const options = {
     position: fen,
-    boardOrientation: (playerColor === "white" ? "white" : "black"),
+    boardOrientation: playerColor === "w" ? "white" : "black",
     allowDragging: isPlayerTurn,
     onPieceDrop: handlePieceDrop,
     boardStyle: { borderRadius: "8px", overflow: "hidden" as const },
     darkSquareStyle: { backgroundColor: "#779556" },
     lightSquareStyle: { backgroundColor: "#ebecd0" },
     showNotation: true,
-  };
+  } satisfies ComponentProps<typeof Chessboard>["options"];
 
   return (
     <div className="grid w-full max-w-5xl grid-cols-1 items-stretch gap-6 md:grid-cols-[3fr_2fr]">
@@ -153,11 +150,11 @@ export default function ChessBoard() {
               New game
             </button>
             <button
-              onClick={() => newGame(playerColor === "white" ? "black" : "white")}
+              onClick={() => newGame(playerColor === "w" ? "b" : "w")}
               disabled={isThinking}
               className={buttonClass}
             >
-              Play as {playerColor === "white" ? "Black" : "White"}
+              Play as {playerColor === "w" ? "Black" : "White"}
             </button>
           </div>
 
