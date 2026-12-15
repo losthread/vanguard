@@ -1,12 +1,11 @@
 FROM golang:1.27 AS builder
 WORKDIR /app
 
-COPY go.mod go.sum ./
-RUN go mod download
+COPY go.mod ./
 
 COPY . .
 
-RUN CGO_ENABLED=0 GOOS=linux go build -o vanguard-server ./cmd/server
+RUN CGO_ENABLED=0 GOOS=linux go build -o vanguard-server ./cmd/vanguard
 
 FROM alpine:latest
 

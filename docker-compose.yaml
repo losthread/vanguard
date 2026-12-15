@@ -13,6 +13,6 @@ services:
       dockerfile: Dockerfile
     container_name: vanguard-web
     ports:
-      - "3000:3000"
+      - "3000:80"
     depends_on:
       - api
