@@ -137,6 +137,16 @@ vanguard/
 └── README.md
 ```
 
+## Reference
+
+Huge thanks to https://chessprogramming.org for navigating me through the planning of the engine and its components. Also check out their subreddit https://www.reddit.com/r/chessprogramming/
+
+PS: It beat me in bullet/blitz and time controls, and lost in rapid, also the Elo rating is not formally verified yet, I used 2 accounts on https://www.chess.com to play against it and used their game review to get an estimate of the rating.
+
+### AI Disclosure
+
+I used deepseek v4.1 flash on opencode for some tests and calculations, debugging the frontend, naming CLI comands and help with CI/CD piepelines.
+
 ## License
 
 MIT
