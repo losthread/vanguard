@@ -11,7 +11,7 @@ import (
 )
 
 const (
-	Infinity  int = 1000000
+	Infinity int = 1000000
 	MateScore int = 100000
 )
 
@@ -50,7 +50,7 @@ func SearchBestMove(b *board.Board, depth int) (*moves.Move, int) {
 			nextBoard := *b
 			moves.MakeMove(&nextBoard, move)
 
-			score := -negamax(&nextBoard, currentDepth-1, -beta, -alpha, 1)
+			score := -negamax(&nextBoard, currentDepth - 1, -beta, -alpha, 1)
 
 			if score > iterationBestScore {
 				iterationBestScore = score
@@ -92,7 +92,7 @@ func negamax(b *board.Board, depth, alpha, beta, ply int) int {
 		nextBoard := *b
 		moves.MakeMove(&nextBoard, move)
 
-		score := -negamax(&nextBoard, depth-1, -beta, -alpha, ply+1)
+		score := -negamax(&nextBoard, depth - 1, -beta, -alpha, ply + 1)
 
 		if score > bestScore {
 			bestScore = score

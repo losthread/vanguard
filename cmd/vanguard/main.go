@@ -8,13 +8,12 @@ package main
 import (
   "log"
   "net/http"
-
   "github.com/losthread/vanguard/src/api"
 )
 
 func main() {
   server := &http.Server{
-    Addr:    ":8000",
+    Addr: ":8000",
     Handler: api.NewHandler(),
   }
 

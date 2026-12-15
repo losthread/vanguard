@@ -13,7 +13,6 @@ import (
 	"os"
 	"strconv"
 	"strings"
-
 	"github.com/losthread/vanguard/src/board"
 	"github.com/losthread/vanguard/src/moves"
 	"github.com/losthread/vanguard/src/search"
@@ -55,9 +54,9 @@ func Run() {
 		case "go":
 			depth := 4
 
-			for i := 1; i < len(command)-1; i++ {
+			for i := 1; i < len(command) - 1; i++ {
 				if command[i] == "depth" {
-					parsedDepth, err := strconv.Atoi(command[i+1])
+					parsedDepth, err := strconv.Atoi(command[i + 1])
 
 					if err == nil && parsedDepth > 0 {
 						depth = parsedDepth
@@ -127,7 +126,7 @@ func setPosition(command []string) (*board.Board, error) {
 	}
 
 	if movesIndex < len(command) {
-		for _, uciMove := range command[movesIndex+1:] {
+		for _, uciMove := range command[movesIndex + 1:] {
 			move, err := parseUCIMove(position, uciMove)
 
 			if err != nil {
@@ -164,16 +163,16 @@ func parseUCIMove(b *board.Board, uciMove string) (*moves.Move, error) {
 
 	if hasPromotion {
 		switch uciMove[4] {
-		case 'q':
-			promotion = board.Queen
-		case 'r':
-			promotion = board.Rook
-		case 'b':
-			promotion = board.Bishop
-		case 'n':
-			promotion = board.Knight
-		default:
-			return nil, fmt.Errorf("invalid promotion: %s", uciMove)
+			case 'q':
+				promotion = board.Queen
+			case 'r':
+				promotion = board.Rook
+			case 'b':
+				promotion = board.Bishop
+			case 'n':
+				promotion = board.Knight
+			default:
+				return nil, fmt.Errorf("invalid promotion: %s", uciMove)
 		}
 	}
 
@@ -184,8 +183,7 @@ func parseUCIMove(b *board.Board, uciMove string) (*moves.Move, error) {
 			continue
 		}
 
-		isPromotion := move.Flags == moves.Promotion ||
-			move.Flags == moves.PromotionCapture
+		isPromotion := move.Flags == moves.Promotion || move.Flags == moves.PromotionCapture
 
 		if isPromotion {
 			if hasPromotion && move.Promotion == promotion {
@@ -223,17 +221,20 @@ func parseSquare(square string) (uint8, error) {
 func moveToUCI(move *moves.Move) string {
 	result := squareToUCI(move.From) + squareToUCI(move.To)
 
-	if move.Flags == moves.Promotion ||
-		move.Flags == moves.PromotionCapture {
+	// no breaks as only one of them will occur
+	if move.Flags == moves.Promotion || move.Flags == moves.PromotionCapture {
 		switch move.Promotion {
-		case board.Queen:
-			result += "q"
-		case board.Rook:
-			result += "r"
-		case board.Bishop:
-			result += "b"
-		case board.Knight:
-			result += "n"
+			case board.Queen:
+				result += "q"
+
+			case board.Rook:
+				result += "r"
+
+			case board.Bishop:
+				result += "b"
+				
+			case board.Knight:
+				result += "n"
 		}
 	}
 

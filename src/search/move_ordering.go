@@ -25,7 +25,7 @@ func orderMoves(b *board.Board, legalMoves []*moves.Move) {
 // calculate priority score of a move
 func moveOrderingScore(b *board.Board, move *moves.Move) int {
 	if move.Flags == moves.EnPassant {
-		return 10000 + PawnValue*10 - PawnValue
+		return 10000 + PawnValue * 10 - PawnValue
 	}
 
 	if move.Flags == moves.Capture || move.Flags == moves.PromotionCapture {
@@ -35,7 +35,7 @@ func moveOrderingScore(b *board.Board, move *moves.Move) int {
 			return 10000
 		}
 
-		return 10000 + pieceValue(capturedPiece)*10 - pieceValue(move.Piece)
+		return 10000 + pieceValue(capturedPiece) * 10 - pieceValue(move.Piece)
 	}
 
 	if move.Flags == moves.Promotion {

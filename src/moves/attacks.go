@@ -58,9 +58,9 @@ func PawnAttacks(square uint8, color board.Color) board.Bitboard {
 // Generate knight attack squares
 func KnightAttacks(square uint8) board.Bitboard {
 	/*
-	   Rules:
-	   Attacks should kinda form an 'L' shape like 2 steps in on direction, and one step sideways
-	   final position of a knight differs by {x, y} either {±2, ±1} or {±1, ±2} from original
+		Rules:
+		Attacks should kinda form an 'L' shape like 2 steps in on direction, and one step sideways
+		final position of a knight differs by {x, y} either {±2, ±1} or {±1, ±2} from original
 	*/
 	var attacks board.Bitboard
 
@@ -94,10 +94,10 @@ func KnightAttacks(square uint8) board.Bitboard {
 // Generate bishop attack squares
 func BishopAttacks(square uint8, occupancy board.Bitboard) board.Bitboard {
 	/*
-	   Rules:
-	   Bishops attack diagonally in all 4 directions
-	   It cant go over pieces like the knight so we have to skip a diagonal's further squares
-	   if one is occupied
+		Rules:
+		Bishops attack diagonally in all 4 directions
+		It cant go over pieces like the knight so we have to skip a diagonal's further squares
+		if one is occupied
 	*/
 	var attacks board.Bitboard
 
@@ -127,7 +127,7 @@ func BishopAttacks(square uint8, occupancy board.Bitboard) board.Bitboard {
 
 		// check if any square in the diagonal is takens and skip the whole thing
 		if board.CheckBit(occupancy, targetSquare) {
-			i = ((i/7)+1)*7 - 1
+			i = ((i / 7) + 1) * 7 - 1
 		}
 	}
 

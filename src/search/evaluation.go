@@ -1,7 +1,7 @@
 /**
  * @author: Parth Naik
  * Position evaluation
- * Evaluates position based on material and piece placement
+ * evaluates position based on material and piece placement
  */
 
 package search
@@ -114,51 +114,51 @@ func pieceSquareBonus(piece board.Piece, square uint8) int {
 	file := int(square % 8)
 	rank := int(square / 8)
 
-	fileDistance := abs(2*file - 7)
-	rankDistance := abs(2*rank - 7)
+	fileDistance := abs(2 * file - 7)
+	rankDistance := abs(2 * rank - 7)
 
 	// higher val. is closer to the center
 	center := 14 - fileDistance - rankDistance
 
 	switch piece {
-	case board.Pawn:
-		// central control is beneficial
-		return rank*5 + center*2
+		case board.Pawn:
+			// central control is beneficial
+			return rank * 5 + center * 2
 
-	case board.Knight:
-		// knights are stronger near the center
-		return center * 4
+		case board.Knight:
+			// knights are stronger near the center
+			return center * 4
 
-	case board.Bishop:
-		// bishops benefit from active central squares
-		return center * 2
+		case board.Bishop:
+			// bishops benefit from central squares
+			return center * 2
 
-	case board.Rook:
-		// reward rooks on the seventh rank
-		if rank == 6 {
-			return 20
-		}
-
-		return 0
-
-	case board.Queen:
-		return center
-
-	case board.King:
-		// king near the castling squares is safer
-		if rank == 0 {
-			if file == 2 || file == 6 {
+		case board.Rook:
+			// rooks on the seventh rank are nice
+			if rank == 6 {
 				return 20
 			}
 
-			if file == 1 || file == 5 {
-				return 10
+			return 0
+
+		case board.Queen:
+			return center
+
+		case board.King:
+			// king near the castling squares is safer
+			if rank == 0 {
+				if file == 2 || file == 6 {
+					return 20
+				}
+
+				if file == 1 || file == 5 {
+					return 10
+				}
 			}
-		}
 
-		return 0
+			return 0
 	}
-
+	
 	return 0
 }
 
