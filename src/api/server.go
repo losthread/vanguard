@@ -9,6 +9,8 @@ package api
 import (
   "encoding/json"
   "net/http"
+  "os"
+  "strings"
   "sync"
   "github.com/losthread/vanguard/src/board"
   "github.com/losthread/vanguard/src/moves"
@@ -27,10 +29,39 @@ type MoveResponse struct {
 
 var searchMutex sync.Mutex
 
+var allowedOrigins = parseAllowedOrigins()
+
+func parseAllowedOrigins() map[string]bool {
+  raw := os.Getenv("ALLOWED_ORIGINS")
+  if raw == "" {
+    raw = "http://localhost:3000,http://127.0.0.1:3000"
+  }
+
+  origins := make(map[string]bool)
+
+  for _, origin := range strings.Split(raw, ",") {
+    if origin = strings.TrimSpace(origin); origin != "" {
+      origins[origin] = true
+    }
+  }
+
+  return origins
+}
+
 func NewHandler() http.Handler {
   mux := http.NewServeMux()
   mux.HandleFunc("/api/move", handleMove)
+  mux.HandleFunc("/health", handleHealth)
   return cors(mux)
+}
+
+func handleHealth(w http.ResponseWriter, r *http.Request) {
+  if r.Method != http.MethodGet && r.Method != http.MethodHead {
+    http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+    return
+  }
+
+  w.WriteHeader(http.StatusOK)
 }
 
 func handleMove(w http.ResponseWriter, r *http.Request) {
@@ -110,8 +141,7 @@ func cors(next http.Handler) http.Handler {
   return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
     origin := r.Header.Get("Origin")
 
-    if origin == "http://localhost:3000" ||
-      origin == "http://127.0.0.1:3000" {
+    if allowedOrigins[origin] {
       w.Header().Set("Access-Control-Allow-Origin", origin)
     }
 
