@@ -27,7 +27,7 @@ func findKingSquare(b *board.Board, color board.Color) (uint8, bool) {
 }
 
 // apply a move to a board copy
-func makeMove(b *board.Board, move *Move) {
+func MakeMove(b *board.Board, move *Move) {
 	color := b.SideToMove
 	enemyColor := color ^ 1
 
@@ -233,7 +233,7 @@ func IsMoveLegal(b *board.Board, move *Move) bool {
 
 	// simulate the move on a copy of the board
 	nextBoard := *b
-	makeMove(&nextBoard, move)
+	MakeMove(&nextBoard, move)
 
 	// find the king's new square
 	kingSquare, ok = findKingSquare(&nextBoard, color)

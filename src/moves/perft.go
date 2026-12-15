@@ -25,7 +25,7 @@ func Perft(b *board.Board, depth int) uint64 {
 	for _, move := range legalMoves {
 		nextBoard := *b
 
-		makeMove(&nextBoard, move)
+		MakeMove(&nextBoard, move)
 
 		nodes += Perft(&nextBoard, depth-1)
 	}
@@ -46,7 +46,7 @@ func PerftDivide(b *board.Board, depth int) map[string]uint64 {
 	for _, move := range legalMoves {
 		nextBoard := *b
 
-		makeMove(&nextBoard, move)
+		MakeMove(&nextBoard, move)
 
 		results[MoveToString(move)] = Perft(&nextBoard, depth-1)
 	}

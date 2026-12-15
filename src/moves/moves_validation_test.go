@@ -55,7 +55,7 @@ func TestMakeMove(t *testing.T) {
 			Flags: QuietMove,
 		}
 
-		makeMove(b, move)
+		MakeMove(b, move)
 
 		if board.CheckBit(b.Pieces[board.White][board.Knight], 1) {
 			t.Error("knight should be removed from source square")
@@ -83,7 +83,7 @@ func TestMakeMove(t *testing.T) {
 			Flags: Capture,
 		}
 
-		makeMove(b, move)
+		MakeMove(b, move)
 
 		if board.CheckBit(b.Pieces[board.Black][board.Knight], 8) {
 			t.Error("captured knight should be removed")
@@ -107,7 +107,7 @@ func TestMakeMove(t *testing.T) {
 			Flags: EnPassant,
 		}
 
-		makeMove(b, move)
+		MakeMove(b, move)
 
 		if board.CheckBit(b.Pieces[board.Black][board.Pawn], 36) {
 			t.Error("captured pawn should be removed")
@@ -131,7 +131,7 @@ func TestMakeMove(t *testing.T) {
 			Flags:     Promotion,
 		}
 
-		makeMove(b, move)
+		MakeMove(b, move)
 
 		if board.CheckBit(b.Pieces[board.White][board.Pawn], 56) {
 			t.Error("pawn should not remain on destination square")
@@ -154,7 +154,7 @@ func TestMakeMove(t *testing.T) {
 			Flags: KingsideCastle,
 		}
 
-		makeMove(b, move)
+		MakeMove(b, move)
 
 		if !board.CheckBit(b.Pieces[board.White][board.King], 6) {
 			t.Error("king should move to g1")
