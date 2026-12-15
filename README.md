@@ -149,6 +149,14 @@ PS: It beat me in bullet/blitz and time controls, and lost in rapid, although th
 
 I used deepseek v4.1 flash on opencode for some tests and calculations, debugging the frontend, naming CLI comands and help with CI/CD pipelines.
 
+## Limitations
+
+- It plays really well at times, although it makes unnecessary pawn pushes frequently
+
+## Contributions
+
+Contributions are welcome! Feel free to open issues or make a PR
+
 ## License
 
 MIT
