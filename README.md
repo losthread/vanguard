@@ -1,6 +1,8 @@
 # Vanguard
 
-A fast, classical chess engine around 1000-1200 elo under a 20Kb executable in Go, has a NextJS frontend for playing against it, or use the CLI after installing it from releases.
+[![Latest release](https://img.shields.io/github/v/release/losthread/vanguard?sort=semver&label=release)](https://github.com/losthread/vanguard/releases/latest)
+
+A fast, classical chess engine around 1000-1200 elo under a 20Kb executable in Go, has a NextJS frontend for playing against it, or use the CLI after installing it from [releases](https://github.com/losthread/vanguard/releases/latest).
 
 It uses bitboard-based (64-bit int) board representation. It generates pseudo-legal moves for all pieces, filters them into legal moves, and also handles special moves including castling, en passant, and promotions. The search pipeline uses Negamax with Alpha-Beta pruning, iterative deepening, and move ordering. Quiescence search looks further into important captures to avoid stopping the search in the middle of a tactical sequence. Position evaluation scores the board using piece values and piece-square tables to determine which side has positional and material advantage.
 
@@ -141,11 +143,11 @@ vanguard/
 
 Huge thanks to https://chessprogramming.org for navigating me through the planning of the engine and its components. Also check out their subreddit https://www.reddit.com/r/chessprogramming/
 
-PS: It beat me in bullet/blitz and time controls, and lost in rapid, also the Elo rating is not formally verified yet, I used 2 accounts on https://www.chess.com to play against it and used their game review to get an estimate of the rating.
+PS: It beat me in bullet/blitz and time controls, and lost in rapid, although the Elo rating is not formally verified yet, I used 2 accounts on https://www.chess.com to play against it and used their game review to get an estimate of the rating.
 
 ### AI Disclosure
 
-I used deepseek v4.1 flash on opencode for some tests and calculations, debugging the frontend, naming CLI comands and help with CI/CD piepelines.
+I used deepseek v4.1 flash on opencode for some tests and calculations, debugging the frontend, naming CLI comands and help with CI/CD pipelines.
 
 ## License
 
