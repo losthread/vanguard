@@ -37,7 +37,7 @@ export default function ChessBoard() {
     setError("");
 
     try {
-      const res = await fetch("http://localhost:8000/api/move", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/move`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ fen: game.fen(), depth: 4 }),
