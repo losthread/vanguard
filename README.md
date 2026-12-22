@@ -2,26 +2,13 @@
 
 ![Demo Image](./assets/vanguard.png)
 
-A fast, classical chess engine around 1000-1200 elo in Go, has a NextJS frontend for playing against it, or use the CLI after installing it from [releases](https://github.com/losthread/vanguard/releases/latest).
+A fast, classical chess engine around 1000-1200 elo in Go, use the web dashboard to play against it, or use the CLI after installing it from [releases](https://github.com/losthread/vanguard/releases/latest).
 
-It uses bitboard-based (64-bit int) board representation. It generates pseudo-legal moves for all pieces, filters them into legal moves, and also handles special moves including castling, en passant, and promotions. The search pipeline uses Negamax with Alpha-Beta pruning, iterative deepening, and move ordering. Quiescence search looks further into important captures to avoid stopping the search in the middle of a tactical sequence. Position evaluation scores the board using piece values and piece-square tables to determine which side has positional and material advantage.
-
-## Features
-
-Engine
-
-- Legal and pseudo-legal move generation
-- Castling, en passant, and pawn promotion
-- FEN parsing and serialization.
-
-Interfaces
-
-- TUI using UCI protocol
-- Interactive nextJS web interface
+It uses bitboard-based (64-bit int) board representation. It generates pseudo-legal moves for all pieces, filters them into legal moves, and also handles special moves including castling, en passant, and promotions. The search pipeline uses Negamax with Alpha-Beta pruning, iterative deepening, and move ordering. Then it performs quiscence search to get important captures to avoid stopping the search in the middle of a tactical sequence. Then it evaluates the position using piece values and piece-square tables to determine which side has positional and material advantage.
 
 ## Usage
 
-Visit [Vanguard](https://losthread.github.io/vanguard/) to play directly with the hosted server.
+Visit [Vanguard](https://losthread.github.io/vanguard/) to play directly with the engine hosted on the server.
 
 ## Building and running
 
@@ -48,7 +35,7 @@ docker compose up --build
 docker compose down #to stop the container
 ```
 
-Then just visit *https://localhost:3000* for the web interaface
+Then just visit *https://localhost:3000* for the web interface
 
 ### Running without docker
 
@@ -59,7 +46,7 @@ go build -o bin/vanguard ./cmd/vanguard
 ./bin/vanguard
 ```
 
-This will enable the UCI interface, the following commands are suported
+Which will enable the UCI interface, these commands are supported
 
 ```bash
 uci
