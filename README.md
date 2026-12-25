@@ -9,6 +9,7 @@ It uses bitboard-based (64-bit int) board representation. It generates pseudo-le
 ## Usage
 
 Visit [Vanguard](https://losthread.github.io/vanguard/) to play directly with the engine hosted on the server.
+> The engine is hosted on render so it may take time for the initial move since its asleep.
 
 ## Building and running
 
