@@ -9,7 +9,7 @@ import { useState, type ComponentProps } from "react";
 import dynamic from "next/dynamic";
 import { Chess, type Color } from "chess.js";
 
-// react-chessboard is not SSR-safe (reads window/document during render); skip server render.
+// react-chessboard is not SSR-safe so skip server render.
 const Chessboard = dynamic(() => import("react-chessboard").then((m) => m.Chessboard), {
   ssr: false,
 });
@@ -40,15 +40,16 @@ export default function ChessBoard() {
     setError("");
 
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/move`, {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/move`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fen: game.fen(), depth: 4 }),
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({fen: game.fen(), depth: 4}),
       });
 
-      if (!res.ok) throw new Error(await res.text());
+      if (!response.ok) 
+        throw new Error(await response.text());
 
-      const data: { bestmove: string } = await res.json();
+      const data: {bestmove: string} = await response.json();
 
       if (data.bestmove) {
         game.move({
@@ -69,7 +70,8 @@ export default function ChessBoard() {
   }
 
   function handlePieceDrop({sourceSquare,targetSquare,}: {sourceSquare: string; targetSquare: string | null;}) {
-    if (!isPlayerTurn || !targetSquare) return false;
+    if (!isPlayerTurn || !targetSquare) 
+      return false;
 
     try {
       game.move({ from: sourceSquare, to: targetSquare, promotion: "q" });
@@ -80,11 +82,12 @@ export default function ChessBoard() {
 
     sync();
     if (!game.isGameOver()) void requestEngineMove();
-    return true;
+      return true;
   }
 
 function newGame(color: Color) {
-    if (isThinking) return;
+    if (isThinking)
+      return;
 
     game.reset();
     setPlayerColor(color);
@@ -92,15 +95,18 @@ function newGame(color: Color) {
     sync();
 
     // White moves first, so the engine opens when the player is black
-    if (color === "b") void requestEngineMove();
+    if (color === "b") 
+      void requestEngineMove();
   }
 
   function undo() {
-    if (!canUndo) return;
+    if (!canUndo) 
+      return;
 
-    // Remove the engine's reply, then the player's move
+    // remove the engine's reply, then the player's move
     game.undo();
-    if (game.turn() !== playerColor) game.undo();
+    if (game.turn() !== playerColor) 
+      game.undo();
 
     setError("");
     sync();
@@ -108,14 +114,17 @@ function newGame(color: Color) {
 
   function getStatus() {
     if (game.isCheckmate()) {
-      return `Checkmate — ${game.turn() === "w" ? "Black" : "White"} wins`;
+      return `Checkmate - ${game.turn() === "w" ? "Black" : "White"} wins`;
     }
-    if (game.isStalemate()) return "Draw — stalemate";
-    if (game.isDraw()) return "Draw";
-    if (isThinking) return "Vanguard is thinking...";
+    if (game.isStalemate()) 
+      return "Draw - stalemate";
+    if (game.isDraw()) 
+      return "Draw";
+    if (isThinking) 
+      return "Vanguard is thinking...";
 
     const side = game.turn() === "w" ? "White" : "Black";
-    return `${side} to move${game.isCheck() ? " — Check" : ""}`;
+    return `${side} to move${game.isCheck() ? " - Check" : ""}`;
   }
 
   const options = {
@@ -123,9 +132,9 @@ function newGame(color: Color) {
     boardOrientation: playerColor === "w" ? "white" : "black",
     allowDragging: isPlayerTurn,
     onPieceDrop: handlePieceDrop,
-    boardStyle: { borderRadius: "8px", overflow: "hidden" as const },
-    darkSquareStyle: { backgroundColor: "#b58863" },
-    lightSquareStyle: { backgroundColor: "#f0d9b5" },
+    boardStyle: {borderRadius: "8px", overflow: "hidden" as const},
+    darkSquareStyle: {backgroundColor: "#b58863"},
+    lightSquareStyle: {backgroundColor: "#f0d9b5"},
     showNotation: true,
   } satisfies ComponentProps<typeof Chessboard>["options"];
 

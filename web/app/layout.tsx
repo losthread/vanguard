@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description: "Play chess against the Vanguard engine",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({children}: LayoutProps<"/">) {
   return (
     <html
       lang="en"
